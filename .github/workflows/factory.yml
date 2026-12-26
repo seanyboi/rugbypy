@@ -46,6 +46,7 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
+      start: ${{ steps.intake.outputs.start }}
       issue: ${{ steps.intake.outputs.issue }}
       thread: ${{ steps.intake.outputs.thread }}
       branch: ${{ steps.intake.outputs.branch }}
@@ -59,13 +60,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FACTORY_DAILY_LIMIT: ${{ vars.FACTORY_DAILY_LIMIT }}
           HAS_CREDENTIALS: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - if: steps.intake.outputs.start == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: task
           path: task/
 
   plan:
     needs: intake
+    if: needs.intake.outputs.start == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -160,7 +163,7 @@ jobs:
   deliver:
     needs: [intake, plan, attempt-1, attempt-2]
     if: >-
-      !cancelled() && needs.intake.result == 'success'
+      !cancelled() && needs.intake.outputs.start == 'true'
       && needs.plan.outputs.decision != 'needs_human'
     runs-on: ubuntu-latest
     timeout-minutes: 10

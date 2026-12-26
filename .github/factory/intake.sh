@@ -16,6 +16,16 @@ if [[ "$permission" != admin && "$permission" != write ]]; then
   exit 1
 fi
 
+# Opening an issue already starts it. Labelling it straight afterwards must not start it twice.
+if [[ "$(event .action)" == labeled ]] && jq -e '.issue
+    | (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
+      and (.created_at | fromdateiso8601 > now - 300)
+      and ([.labels[].name] | index("factory:hold") == null)' "$GITHUB_EVENT_PATH" > /dev/null; then
+  echo "::notice::Opening this issue already started a run."
+  output start false
+  exit 0
+fi
+
 if [[ "$HAS_CREDENTIALS" != true ]]; then
   gh issue comment "$thread" --body "The factory has no model credentials yet. Add an \`ANTHROPIC_API_KEY\` or \`CLAUDE_CODE_OAUTH_TOKEN\` Actions secret, then comment \`/factory\`."
   exit 1
@@ -97,6 +107,7 @@ fi
 # Hidden comments do not show on the page, so nobody approved them.
 perl -0pi -e 's/<!--.*?(-->|\z)//gs' task/task.md
 
+output start true
 output issue "$issue"
 output thread "$thread"
 output branch "$branch"
