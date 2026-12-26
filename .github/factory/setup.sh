@@ -20,12 +20,22 @@ gh api --method PUT "repos/$repo/actions/permissions/selected-actions" --input -
 gh api --method PUT "repos/$repo/actions/permissions/fork-pr-contributor-approval" \
   -f approval_policy=all_external_contributors
 
-# main: reviewed by a code owner, so never by a bot alone, and history cannot be rewritten.
+# main: reviewed by a code owner, so never by a bot alone.
 gh api --method PUT "repos/$repo/branches/main/protection" --input - > /dev/null <<< '{
   "required_status_checks": null, "enforce_admins": false, "restrictions": null,
   "required_pull_request_reviews": {
     "required_approving_review_count": 1, "dismiss_stale_reviews": true, "require_code_owner_reviews": true },
   "allow_force_pushes": false, "allow_deletions": false }'
+
+# main: history cannot be rewritten or deleted. The older setting above reports force pushes as
+# allowed even when told not to, so a ruleset enforces it.
+rules=$(gh api "repos/$repo/rulesets" --jq '.[] | select(.name == "Keep main history") | .id')
+if [[ -z "$rules" ]]; then
+  gh api --method POST "repos/$repo/rulesets" --input - > /dev/null <<< '{
+    "name": "Keep main history", "target": "branch", "enforcement": "active",
+    "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+    "rules": [{ "type": "non_fast_forward" }, { "type": "deletion" }] }'
+fi
 
 # Refuse pushes that contain a credential.
 gh api --method PATCH "repos/$repo" --input - > /dev/null <<< '{"security_and_analysis": {
