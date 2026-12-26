@@ -1,0 +1,27 @@
+[project]
+site_name = "rugbypy"
+site_url = "https://seanyboi.github.io/rugbypy/"
+site_description = "Repository for rugby data analytics"
+repo_url = "https://github.com/seanyboi/rugbypy"
+# Keeps the page addresses the site has always had, such as /match.html.
+use_directory_urls = false
+nav = [
+    { "Home" = "index.md" },
+    { "match" = "match.md" },
+    { "player" = "player.md" },
+    { "team" = "team.md" },
+    { "competition" = "competition.md" },
+    { "venue" = "venue.md" },
+]
+
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+
+[project.plugins.mkdocstrings.handlers.python.options]
+filters = "public"
+show_if_no_docstring = true
+show_root_toc_entry = false
+show_source = false
+heading_level = 2

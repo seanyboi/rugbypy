@@ -20,7 +20,7 @@ def repo(tmp_path):
         )
 
     git("init", "-q")
-    (tmp_path / "settings.ini").write_text("version = 1\n")
+    (tmp_path / "pyproject.toml").write_text("version = 1\n")
     git("add", "-A")
     git("commit", "-qm", "base")
 
@@ -50,8 +50,10 @@ def test_ordinary_change_is_allowed(repo):
         "nbs/CLAUDE.md",
         "scripts/check.sh",
         "tests/conftest.py",
-        "settings.ini",
         "pyproject.toml",
+        "uv.lock",
+        "uv.toml",
+        ".ruff.toml",
         "path with spaces/conftest.py",
     ],
 )
@@ -66,7 +68,7 @@ def test_protected_paths_are_refused(repo, path):
 
 def test_deleting_or_moving_a_protected_file_is_refused(repo):
     root, check = repo
-    (root / "settings.ini").rename(root / "other.ini")
+    (root / "pyproject.toml").rename(root / "other.toml")
     assert check().returncode == 1
 
 

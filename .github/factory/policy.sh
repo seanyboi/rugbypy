@@ -8,7 +8,7 @@ max_lines=1000
 failed=0
 fail() { echo "POLICY: $1"; failed=1; }
 
-protected='^(\.github|\.claude|scripts)/|(^|/)(AGENTS|CLAUDE)(\.local)?\.md$|^(\.mcp\.json|\.gitattributes|\.gitmodules|\.gitignore|\.pre-commit-config\.yaml|LICENSE|MANIFEST\.in|settings\.ini|setup\.py|setup\.cfg|pyproject\.toml|pytest\.ini|tox\.ini)$|(^|/)conftest\.py$'
+protected='^(\.github|\.claude|scripts)/|(^|/)(AGENTS|CLAUDE)(\.local)?\.md$|^(\.mcp\.json|\.gitattributes|\.gitmodules|\.gitignore|\.pre-commit-config\.yaml|LICENSE|setup\.py|setup\.cfg|pyproject\.toml|uv\.lock|uv\.toml|\.?ruff\.toml|\.python-version|pytest\.ini|tox\.ini)$|(^|/)conftest\.py$'
 
 while IFS= read -r -d '' path; do
   if grep -qiE "$protected" <<< "$path"; then

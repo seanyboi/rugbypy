@@ -1,6 +1,9 @@
 repos:
-- repo: https://github.com/fastai/nbdev
-  rev: 2.2.10
+- repo: https://github.com/astral-sh/uv-pre-commit
+  rev: 0.14.0
   hooks:
-  - id: nbdev_clean
-  - id: nbdev_export
+  - id: uv-lock
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.8
+  hooks:
+  - id: ruff-format

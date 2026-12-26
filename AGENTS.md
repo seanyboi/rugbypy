@@ -4,39 +4,40 @@
 is Parquet files in a separate repo, `seanyboi/rugbydata`, read over HTTPS from
 `data/v3/`. There is no server, no database and no auth.
 
-## The one thing to know: this is an nbdev project
-
-Notebooks in `nbs/` are the source of truth. `rugbypy/*.py` is generated from them.
-Both are committed and must match.
+## Layout
 
 | Path | What it is | Edit it? |
 | --- | --- | --- |
-| `nbs/{match,player,team,competition,venue}.ipynb` | Source for each module, plus rendered examples | Yes |
-| `rugbypy/*.py` | Generated modules | Only via `nbdev_update`, see below |
-| `rugbypy/_modidx.py`, `rugbypy/__init__.py` | Generated | Never |
-| `nbs/index.ipynb` | Source of `README.md` | Yes, and make the same text change in `README.md` |
+| `rugbypy/{match,player,team,competition,venue}.py` | The package | Yes |
+| `README.md` | Worked examples. Also the home page of the docs site | Yes |
+| `docs/`, `zensical.toml` | Docs site. Reference pages are built from docstrings | Yes |
 | `tests/` | Offline pytest suite | Yes |
+| `pyproject.toml`, `uv.lock` | Metadata, dependencies and tool settings. Managed with uv | No |
 | `scripts/check.sh` | The quality gate | No |
 | `scripts/smoke.py` | Checks the live data repo. Not part of the gate | No |
 
-**Changing an existing function:** edit it in `rugbypy/<module>.py`, leave the `# %%` marker
-lines alone, then run `nbdev_update` to copy the edit back into the notebook.
-
-**Adding a function or import:** insert a code cell in the notebook whose first line is
-`#| export` (or `#| exporti` for a private helper), then run `nbdev_export`.
-
-Never run `nbdev_export` while you have unsynced edits in `rugbypy/*.py`: it overwrites them.
-
 ## Commands
 
+The project uses [uv](https://docs.astral.sh/uv/). `uv run` creates and updates `.venv` by itself.
+
 ```sh
-pip install -e ".[dev]"   # setup, Python 3.11+
-nbdev_update              # rugbypy/*.py -> notebooks
-nbdev_export              # notebooks -> rugbypy/*.py
-nbdev_clean               # strip notebook metadata
-pytest -q                 # tests only
-./scripts/check.sh        # the gate: clean + in sync + tests. Must pass before you finish
+uv run ./scripts/check.sh              # the gate: formatting + tests. Must pass before you finish
+uv run pytest -q                       # tests only
+uv run ruff format                     # fix formatting
+uv run --group docs zensical serve     # preview the docs site
 ```
+
+In the factory the tools are already on `PATH` and there is no network, so leave out `uv run`.
+
+For the maintainer: `uv add <package>` (`--dev` for tools) changes dependencies and `uv.lock` together.
+Runtime dependencies are ranges, so that `rugbypy` fits into other projects. Keep them to what the
+package imports.
+
+## Releases
+
+Merging a change to `rugbypy/` or `pyproject.toml` into `main` publishes the next minor version to PyPI
+(`.github/workflows/release.yml`). For a breaking change, the maintainer sets the new major version in
+`pyproject.toml` in the same pull request. Nothing else needs a version bump.
 
 ## Conventions
 
@@ -50,7 +51,8 @@ pytest -q                 # tests only
   tests can replace it.
 - Player, team and match IDs are 8-character hashes that upstream can re-key. Look them up in
   a registry rather than hardcoding them.
-- Give each new public function a docstring, an example cell and an entry in `nbs/index.ipynb`.
+- Give each new public function a docstring, an entry in its module's `__all__` and an example in
+  `README.md`.
 
 ## Tests
 
@@ -66,7 +68,7 @@ These are enforced by `.github/factory/policy.sh` for factory changes:
 
 - `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `tests/conftest.py`: the factory does not
   rewire itself or its own gate.
-- `settings.ini`, `setup.py`, `pyproject.toml`: dependencies, versions and releases are human decisions.
+- `pyproject.toml`, `uv.lock`: dependencies, versions and releases are human decisions.
 - Claims about where the data comes from or its licensing: only the maintainer knows. Ask.
 
 If the data itself is wrong or missing, the fix belongs in `rugbydata`. Say so; do not work

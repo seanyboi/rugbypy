@@ -1,6 +1,5 @@
-"""The README examples work whatever IDs the registries hold, and match the notebook."""
+"""The README examples work whatever IDs the registries hold."""
 
-import json
 import re
 from pathlib import Path
 
@@ -17,22 +16,15 @@ def readme_examples():
     ]
 
 
-def notebook_examples():
-    notebook = json.loads((ROOT / "nbs/index.ipynb").read_text(encoding="utf-8"))
-    sources = [
-        "".join(cell["source"]).rstrip()
-        for cell in notebook["cells"]
-        if cell["cell_type"] == "code"
-    ]
-    return [source for source in sources if not source.startswith("#| hide")]
-
-
 def test_readme_team_and_player_examples_return_the_right_rows(remote):
     remote.files["team/team_registry"] = pd.DataFrame(
         {"team_id": ["t-decoy", "t-new"], "team_name": ["Newcastle Women", "Newcastle"]}
     )
     remote.files["player/player_registry"] = pd.DataFrame(
-        {"player_id": ["p-decoy", "p-new"], "player_name": ["Jac Morgans", "Jac Morgan"]}
+        {
+            "player_id": ["p-decoy", "p-new"],
+            "player_name": ["Jac Morgans", "Jac Morgan"],
+        }
     )
     for key in ("t-decoy", "t-new"):
         remote.files[f"team/{key}"] = pd.DataFrame(
@@ -59,9 +51,6 @@ def test_readme_team_and_player_examples_return_the_right_rows(remote):
 
     all_games, one_game = results["player_stats"]
     pd.testing.assert_frame_equal(all_games, remote.files["player/p-new"])
-    assert one_game[["player_id", "game_date"]].values.tolist() == [["p-new", "20250101"]]
-
-
-def test_readme_and_notebook_examples_match():
-    assert readme_examples()
-    assert readme_examples() == notebook_examples()
+    assert one_game[["player_id", "game_date"]].values.tolist() == [
+        ["p-new", "20250101"]
+    ]

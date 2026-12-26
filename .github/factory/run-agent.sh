@@ -20,8 +20,8 @@ case $station in
     budget=5
     # Commands get no network, no credential and no writes outside the project, or do not run.
     settings=$(cat "$here/sandbox.json")
-    tools=$read_only,Edit,Write,NotebookEdit,Bash
-    allowed="$read_only,Edit,Write,NotebookEdit,Bash(./scripts/check.sh),Bash(pytest *),Bash(nbdev_update),Bash(nbdev_export),Bash(nbdev_clean)"
+    tools=$read_only,Edit,Write,Bash
+    allowed="$read_only,Edit,Write,Bash(./scripts/check.sh),Bash(pytest *),Bash(ruff format)"
     ;;
   *) echo "unknown station: $station" >&2; exit 2 ;;
 esac

@@ -1,11 +1,52 @@
 [build-system]
-requires = ["setuptools>=64.0"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
 
 [project]
-name="rugbypy"
-requires-python=">=3.11"
-dynamic = [ "keywords", "description", "version", "dependencies", "optional-dependencies", "readme", "license", "authors", "classifiers", "entry-points", "scripts", "urls"]
+name = "rugbypy"
+# Merging to main releases the next minor version by itself (see .github/workflows/release.yml),
+# so this does not follow every release. Change it only for a breaking one, e.g. to "4.0.0".
+version = "3.0.0"
+description = "Repository for rugby data analytics"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "seanyboi", email = "oconnorjamessean@gmail.com" }]
+keywords = ["python", "rugby", "sports", "analytics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.3.3",
+    "pyarrow>=19",
+]
 
-[tool.uv]
-cache-keys = [{ file = "pyproject.toml" }, { file = "settings.ini" }, { file = "setup.py" }]
+[project.urls]
+Documentation = "https://seanyboi.github.io/rugbypy/"
+Repository = "https://github.com/seanyboi/rugbypy"
+Changelog = "https://github.com/seanyboi/rugbypy/releases"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+docs = [
+    "mkdocstrings-python>=2.0",
+    "zensical>=0.1.8",
+]
+
+[tool.uv.build-backend]
+module-root = ""
+
+# Set here so a personal ruff config cannot change what the gate accepts.
+[tool.ruff]
+line-length = 88
+extend-exclude = ["*.md"]
