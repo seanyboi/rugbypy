@@ -1,0 +1,26 @@
+name: Bug, feature or docs change
+description: The clearer "done" is, the better the result
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should change, and why?
+      description: For a bug, include the call you made, what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+      description: Statements someone could check.
+      placeholder: |
+        - fetch_player_stats accepts an optional match_id and returns only that match
+        - An unknown match_id returns an empty DataFrame
+        - The README shows an example
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits
+      description: Anything that must not change, or is out of scope.

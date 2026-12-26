@@ -1,10 +1,26 @@
 name: CI
-on:  [workflow_dispatch, pull_request, push]
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # The factory dispatches this on its own branches.
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
     steps:
-      - uses: fastai/workflows/nbdev-ci@master
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          version: '3.11'
+          python-version: ${{ matrix.python }}
+      - run: pip install --quiet -e ".[dev]"
+      - run: ./scripts/check.sh
