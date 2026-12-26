@@ -37,6 +37,10 @@ if [[ -z "$rules" ]]; then
     "rules": [{ "type": "non_fast_forward" }, { "type": "deletion" }] }'
 fi
 
+# Only main may publish to PyPI. release.yml runs its publish job in this environment.
+gh api --method PUT "repos/$repo/environments/pypi" --input - > /dev/null <<< \
+  '{"deployment_branch_policy": {"protected_branches": true, "custom_branch_policies": false}}'
+
 # Refuse pushes that contain a credential.
 gh api --method PATCH "repos/$repo" --input - > /dev/null <<< '{"security_and_analysis": {
   "secret_scanning": {"status": "enabled"}, "secret_scanning_push_protection": {"status": "enabled"}}}'

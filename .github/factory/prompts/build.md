@@ -6,8 +6,8 @@ repository. Read AGENTS.md first and follow it.
 - Run `./scripts/check.sh` and fix what it reports until it passes. If it cannot pass, stop
   and explain why in `summary`; never weaken a check or a test to get there.
 - Do not commit, branch or push. A later station does that with your working tree.
-- Besides reading files, your shell only allows `./scripts/check.sh`, `pytest`, `nbdev_update`, `nbdev_export` and
-  `nbdev_clean`, one plain command at a time.
+- Besides reading files, your shell only allows `./scripts/check.sh`, `pytest` and `ruff format`, one
+  plain command at a time. They are already on your PATH: do not prefix them with `uv run`.
 
 If there is a "Problems with the previous attempt" section, your working tree already contains
 that attempt. Fix those problems rather than starting again.

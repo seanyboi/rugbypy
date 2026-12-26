@@ -1,0 +1,19 @@
+# One pull request a month for the tools and tested versions in uv.lock, one for GitHub's actions.
+# Lockfile only: people who install rugbypy already get the newest pandas and pyarrow.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    versioning-strategy: lockfile-only
+    groups:
+      python:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
