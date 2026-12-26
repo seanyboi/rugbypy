@@ -35,10 +35,14 @@ If verify or review fails, attempt 2 gets the reasons. If that fails too, you ge
 
 Only people with write access can start it. The clearer "done" is in the issue, the better the result.
 
-## Setup, once
+If a factory PR shows "workflows awaiting approval", that is GitHub's duplicate of a check the factory has
+already started itself. Approving it is optional.
+
+## Setup
 
 1. Merge these files to `main`. Issue workflows only run from the default branch.
-2. Run `.github/factory/setup.sh` as an admin. It creates three labels and lets Actions open pull requests.
+2. Run `.github/factory/setup.sh` as an admin. It creates three labels, lets Actions open
+   pull requests, and locks the repository down as described under Security. Repeat it every six months.
 3. Add one secret: `gh secret set ANTHROPIC_API_KEY`, ideally a key with its own spend limit, or
    `gh secret set CLAUDE_CODE_OAUTH_TOKEN` with the output of `claude setup-token`.
 
@@ -48,6 +52,7 @@ Optional: `gh variable set FACTORY_MODEL --body <model-id>`. The default is `cla
 
 - Spend caps per station are in `run-agent.sh`: plan $2, build $5, review $2. The worst case for one run is
   $16. A trial run on issue #10 cost $1.39.
+- Ten runs in 24 hours. Change it with `gh variable set FACTORY_DAILY_LIMIT --body <n>`.
 - At most 1,000 changed lines, no binaries or symlinks, and none of the paths in `policy.sh`.
 - Every run keeps its prompts, patch and transcripts as artifacts. The repository is public, so
   those are too.
@@ -56,14 +61,33 @@ Optional: `gh variable set FACTORY_MODEL --body <model-id>`. The default is `cla
 
 Anyone can write an issue here, so issue text is treated as hostile.
 
+**Who can start a run.** Only people with write access. Strangers' issues and comments start nothing and
+cost nothing, whatever they contain.
+
+**What an agent can be tricked into.**
+
+- The text is frozen when you approve it. Later edits, hidden HTML comments and strangers' comments are left
+  out. A stranger's issue edited in the last ten minutes is refused, so nobody can swap it under you.
 - The jobs that read it hold no GitHub write token, and the job that writes never runs a model or the new code.
-- The text is frozen when you approve it. Later edits, hidden HTML comments and strangers' comments are left out.
 - Agents cannot change workflows, their own instructions, the gate, dependencies or test isolation.
+- The builder's commands run in a sandbox (`sandbox.json`) with no network, no credential and no writes outside the
+  project. If the sandbox is not working, the build refuses to start.
 - Output containing the model credential is destroyed before it is uploaded.
 
-What remains: the build job holds the model credential while running code an agent wrote. A sandbox
-separates them, but treat that as a strong fence, not a wall. Read a stranger's issue before
-labelling it, use a credential with a spend limit, and read the diff before you merge.
+**What protects the repository.** Merging to `main` needs your review, and a bot's does not count. Only GitHub's own
+actions can run, pinned to exact commits. Nothing uses a shared cache. Outsiders' pull requests run no
+workflows until you approve them, and never see secrets.
+
+**What is left to you.** Read a stranger's issue before labelling it, and read the diff before merging. No sandbox
+is perfect.
+
+### If something goes wrong
+
+| Problem | Do this |
+| --- | --- |
+| Spam issues or comments | `gh api -X PUT repos/seanyboi/rugbypy/interaction-limits -f limit=collaborators_only -f expiry=one_week` |
+| A run you do not trust | Cancel it, then `gh variable set FACTORY_ENABLED --body false` |
+| The credential may have leaked | Revoke it in your Claude account, then set a new secret |
 
 ## Improving it
 

@@ -1,17 +1,58 @@
 name: Deploy to GitHub Pages
 
-permissions:
-  contents: write
-  pages: write
+# Building runs code from this repo and its dependencies, so it gets no write access and no cache.
+# Publishing gets write access and only copies files.
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+permissions: {}
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: fastai/workflows/quarto-ghp@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: '3.11'
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet -e ".[dev]"
+      - run: nbdev_docs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs
+          path: _docs
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: publish-docs
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs
+          path: docs
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd docs
+          touch .nojekyll
+          git init --quiet --initial-branch gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all --force
+          git commit --quiet --message "Docs for $GITHUB_SHA"
+          git push --quiet --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
