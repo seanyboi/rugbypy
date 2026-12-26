@@ -226,6 +226,15 @@ individual_player
 | 3518 | 2c8b48a5  | Francesco Braga |
 | 5860 | e387e07f  | Franco Lamanna  |
 
+To look up several players, pass in the `players` you have already fetched so
+that they are not downloaded again for every name:
+
+``` python
+from rugbypy.player import *
+names = ["Jac Morgan", "Antoine Dupont"]
+found = {name: fetch_player_id(name, players=players) for name in names}
+```
+
 Once we have their `player_id` we can fetch their player stats using
 [`fetch_player_stats`](https://seanyboi.github.io/rugbypy/player.html#rugbypy.player.fetch_player_stats).
 In this example we fetch Jac Morgan player stats:
@@ -338,3 +347,33 @@ competitions
 | 349 | 8c764117 | Chambéry Savoie Stadium                    |
 
 350 rows × 2 columns
+
+## Fetching a lot of data
+
+You do not need a GitHub account or token: the data is public. Each fetch
+downloads one small file, which suits a few hundred players or matches.
+
+GitHub limits how fast anyone can download. If you reach that limit `rugbypy`
+tells you. GitHub does not publish the limit or how long it lasts, so wait a
+while before trying again.
+
+To work with everything, such as every stat for every player, download the
+data once with [git](https://git-scm.com/) instead of fetching thousands of files:
+
+``` sh
+git clone --depth 1 https://github.com/seanyboi/rugbydata.git
+```
+
+Then read the files straight from disk:
+
+``` python
+from pathlib import Path
+import pandas as pd
+files = Path("rugbydata/data/v3/player").glob("*.parquet")
+all_player_stats = pd.concat(
+    [pd.read_parquet(f) for f in files if f.stem != "player_registry"],
+    ignore_index=True,
+)
+```
+
+Run `git pull` inside the `rugbydata` folder to get the latest data.

@@ -1,9 +1,12 @@
 """Fetch player starts for individual games."""
 
-import pandas as pd
 import typing
 from collections import Counter
 from math import sqrt
+
+import pandas as pd
+
+from rugbypy import _data
 
 __all__ = ["fetch_all_players", "fetch_player_id", "fetch_player_stats"]
 
@@ -11,11 +14,9 @@ __all__ = ["fetch_all_players", "fetch_player_id", "fetch_player_stats"]
 def fetch_all_players():
     """Fetches all players in the rugbypy manifest file."""
     try:
-        player_manifest_url = "https://raw.githubusercontent.com/seanyboi/rugbydata/main/data/v3/player/player_registry.parquet"
-        players = pd.read_parquet(player_manifest_url, engine="pyarrow")
-        return players
-    except Exception as _:
-        print("No player manifest exists. Please raise an issue!")
+        return _data.read("player/player_registry")
+    except Exception as e:
+        _data.explain(e, "No player manifest exists. Please raise an issue!")
 
 
 def word2vec(word):
@@ -54,13 +55,18 @@ def cosine_similarity(vector1, vector2, ndigits):
     return similarity
 
 
-def fetch_player_id(name: str):
+def fetch_player_id(name: str, players: typing.Optional[pd.DataFrame] = None):
     """Uses a similarity tool to fetch a players id
 
     Args:
         name: the name of the rugby player you wish to fetch the id for.
+        players: the result of `fetch_all_players()`. Pass it when looking up several
+            names, so that the registry is not downloaded again for each one.
     """
-    players = fetch_all_players()
+    if players is None:
+        players = fetch_all_players()
+    if players is None:
+        return None
     all_players = players["player_name"].to_list()
     # Initiate an empty list to store results.
     results_list = []
@@ -114,16 +120,12 @@ def fetch_player_stats(player_id: str, date: typing.Optional[str] = None):
             print(
                 f"Fetching player stats for player_id: {player_id} on date: {date}..."
             )
-            player_url = f"https://raw.githubusercontent.com/seanyboi/rugbydata/main/data/v3/player/{player_id}.parquet"
-            player_stats = pd.read_parquet(player_url, engine="pyarrow")
-            player_stats = player_stats.query("game_date == @date")
-            return player_stats
         else:
             print(f"Fetching all player stats for player_id: {player_id}...")
-            player_url = f"https://raw.githubusercontent.com/seanyboi/rugbydata/main/data/v3/player/{player_id}.parquet"
-            player_stats = pd.read_parquet(player_url, engine="pyarrow")
-            return player_stats
-    except Exception as _:
-        print(
-            f"No player stats for {player_id} because the player id does not exist. Please raise an issue!"
+        player_stats = _data.read(f"player/{player_id}")
+        return player_stats.query("game_date == @date") if date else player_stats
+    except Exception as e:
+        _data.explain(
+            e,
+            f"No player stats for {player_id} because the player id does not exist. Please raise an issue!",
         )
