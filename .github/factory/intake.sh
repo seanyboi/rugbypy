@@ -21,6 +21,17 @@ if [[ "$HAS_CREDENTIALS" != true ]]; then
   exit 1
 fi
 
+# A brake on accidents and on a stolen account. Events that were skipped do not count, so
+# strangers cannot use up the allowance.
+limit=${FACTORY_DAILY_LIMIT:-10}
+since=$(jq -nr 'now - 86400 | todate')
+runs=$(gh run list --workflow factory.yml --created ">$since" --limit 1000 --json conclusion \
+  --jq '[.[] | select(.conclusion != "skipped")] | length')
+if (( runs > limit )); then
+  gh issue comment "$thread" --body "The factory has reached its limit of $limit runs in 24 hours. Try again later, or raise the \`FACTORY_DAILY_LIMIT\` variable."
+  exit 1
+fi
+
 request=""
 if [[ "$GITHUB_EVENT_NAME" == issue_comment ]]; then
   request=$(event .comment.body)
@@ -45,6 +56,18 @@ if [[ -n "$(event .issue.pull_request.url)" ]]; then
   } > task/task.md
 else
   issue=$thread
+  # A stranger could swap the text just before a maintainer approves it. Make them look again.
+  if [[ ! "$(event .issue.author_association)" =~ ^(OWNER|MEMBER|COLLABORATOR)$ ]]; then
+    # shellcheck disable=SC2016 # these are GraphQL variables
+    recent=$(gh api graphql -F owner="${GITHUB_REPOSITORY%/*}" -F repo="${GITHUB_REPOSITORY#*/}" -F number="$issue" \
+      -f query='query($owner: String!, $repo: String!, $number: Int!) {
+        repository(owner: $owner, name: $repo) { issue(number: $number) { lastEditedAt } } }' \
+      --jq '.data.repository.issue.lastEditedAt // empty | select(fromdateiso8601 > now - 600)')
+    if [[ -n "$recent" ]]; then
+      gh issue comment "$issue" --body "This issue was edited in the last 10 minutes, so the factory did not start. Read it again, then comment \`/factory\` in 10 minutes if it is still what you want."
+      exit 1
+    fi
+  fi
   branch=factory/issue-$issue
   # Title and body come from the event, so they are what the maintainer saw when they acted.
   jq -r '"# Issue #\(.issue.number): \(.issue.title)\n\n\(.issue.body // "(no description)")"' \
