@@ -1,0 +1,2187 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Repository for rugby data analytics">
+      
+      
+      
+        <link rel="canonical" href="https://seanyboi.github.io/rugbypy/index.html">
+      
+      
+      
+      
+      
+        <link rel="next" href="./match.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Home - rugbypy</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.537d608f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="rugbypy" class="md-header__button md-logo" aria-label="rugbypy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rugbypy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/seanyboi/rugbypy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="rugbypy" class="md-nav__button md-logo" aria-label="rugbypy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    rugbypy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seanyboi/rugbypy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to use
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#match-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Match Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#team-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Team Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#player-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Player Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#competition-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Competition data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#venue-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Venue data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fetching-a-lot-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fetching a lot of data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./match.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  match
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./player.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./team.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  team
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./competition.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  competition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./venue.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  venue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to use
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#match-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Match Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#team-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Team Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#player-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Player Stats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#competition-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Competition data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#venue-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Venue data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fetching-a-lot-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fetching a lot of data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="rugbypy">rugbypy</h1>
+<p><em>8000</em>+ players, <em>250</em>+ teams, <em>6000</em>+ games over the 2022, 2023, 2024 &amp;
+2025, 2026 seasons - <code>rugbypy</code> is a Python package that aims to make rugby
+data more available to aid in the development of rugby analytics.
+Documentation can be found <a href="https://seanyboi.github.io/rugbypy/">here</a></p>
+<p><img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/rugbypy.png" /> <img alt="PyPI -
+Python Version" src="https://img.shields.io/pypi/pyversions/rugbypy.png" /></p>
+<p>If you would like to help keep the lights on and support this repo feel
+free to buy me a coffee!</p>
+<p><a href="https://buymeacoffee.com/oconnorjamz"><img alt="" src="https://raw.githubusercontent.com/pachadotdev/buymeacoffee-badges/main/bmc-donate-yellow.svg" /></a></p>
+<h2 id="requirements">Requirements</h2>
+<p>Python 3.11 or above</p>
+<h2 id="install">Install</h2>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>rugbypy
+</code></pre></div>
+<p>or, in a project managed with <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>rugbypy
+</code></pre></div>
+<h2 id="how-to-use">How to use</h2>
+<h3 id="match-stats">Match Stats</h3>
+<p>You can fetch all matches that have ever occurred with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.match</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="n">fetch_all_matches</span><span class="p">()</span>
+<span class="n">matches</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all matches...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>match_id</th>
+<th>home_team</th>
+<th>away_team</th>
+<th>date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1498</td>
+<td>cae3129b</td>
+<td>Exeter Chiefs</td>
+<td>Bristol Rugby</td>
+<td>20220101</td>
+</tr>
+<tr>
+<td>1499</td>
+<td>494f4092</td>
+<td>Scarlets</td>
+<td>Ospreys</td>
+<td>20220101</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>77e4e537</td>
+<td>Connacht</td>
+<td>Munster</td>
+<td>20220101</td>
+</tr>
+<tr>
+<td>1501</td>
+<td>fbca6594</td>
+<td>Stade Francais Paris</td>
+<td>Perpignan</td>
+<td>20220101</td>
+</tr>
+<tr>
+<td>1502</td>
+<td>7863a641</td>
+<td>Clermont Auvergne</td>
+<td>Stade Toulousain</td>
+<td>20220101</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>1121</td>
+<td>2ac5db4a</td>
+<td>Shizuoka Bluerevs</td>
+<td>Urayasu D Rocks</td>
+<td>20251228</td>
+</tr>
+<tr>
+<td>1122</td>
+<td>a68f4527</td>
+<td>Toshiba Brave Lupus Tokyo</td>
+<td>Yokohama Canon Eagles</td>
+<td>20251228</td>
+</tr>
+<tr>
+<td>1123</td>
+<td>00adb234</td>
+<td>Mitsubishi Sagamihara Dynaboars</td>
+<td>Saitama Wild Knights</td>
+<td>20251228</td>
+</tr>
+<tr>
+<td>1117</td>
+<td>e37207b8</td>
+<td>Leicester</td>
+<td>Exeter Chiefs</td>
+<td>20251228</td>
+</tr>
+<tr>
+<td>4743</td>
+<td>667ee422</td>
+<td>Beziers</td>
+<td>Uso Nevers</td>
+<td>20260403</td>
+</tr>
+</tbody>
+</table>
+<p>6171 rows × 4 columns</p>
+<p>You can fetch all the matches that occured on a particular date with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.match</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="n">fetch_matches_by_date</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="s2">"20251205"</span><span class="p">)</span>
+<span class="n">matches</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching matches on date: 20251205...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>match_id</th>
+<th>competition_id</th>
+<th>home_team_id</th>
+<th>home_team</th>
+<th>away_team_id</th>
+<th>away_team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>35e0b16d</td>
+<td>ee0c6883</td>
+<td>d7d74d92</td>
+<td>Sale Sharks</td>
+<td>6f08f859</td>
+<td>Glasgow Warriors</td>
+</tr>
+<tr>
+<td>1</td>
+<td>f29de850</td>
+<td>ee0c6883</td>
+<td>fe2eda63</td>
+<td>Bayonne</td>
+<td>f54be954</td>
+<td>Stormers</td>
+</tr>
+<tr>
+<td>2</td>
+<td>722ce3c7</td>
+<td>83d92007</td>
+<td>0aa2b3cc</td>
+<td>Ulster</td>
+<td>2e49b214</td>
+<td>Racing 92</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6afe8441</td>
+<td>822142db</td>
+<td>deee3415</td>
+<td>Beziers</td>
+<td>af22c862</td>
+<td>Soyaux Angouleme</td>
+</tr>
+<tr>
+<td>4</td>
+<td>719b1db1</td>
+<td>822142db</td>
+<td>93d1e116</td>
+<td>Carcassonne</td>
+<td>34149c5c</td>
+<td>Vannes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3aa1bb81</td>
+<td>822142db</td>
+<td>98fce2f7</td>
+<td>Biarritz</td>
+<td>791d6c23</td>
+<td>Valence Romans</td>
+</tr>
+<tr>
+<td>6</td>
+<td>575235eb</td>
+<td>822142db</td>
+<td>870e9fb0</td>
+<td>Aurillac</td>
+<td>d5468acc</td>
+<td>Brive</td>
+</tr>
+<tr>
+<td>7</td>
+<td>66a1c770</td>
+<td>822142db</td>
+<td>6992ab09</td>
+<td>Dax</td>
+<td>8b15a375</td>
+<td>Uso Nevers</td>
+</tr>
+<tr>
+<td>8</td>
+<td>f196da5a</td>
+<td>822142db</td>
+<td>2bac4677</td>
+<td>Agen</td>
+<td>4f43e2ca</td>
+<td>Provence Rugby</td>
+</tr>
+<tr>
+<td>9</td>
+<td>416f317e</td>
+<td>822142db</td>
+<td>6de7a527</td>
+<td>Mont De Marsan</td>
+<td>53983719</td>
+<td>Oyonnax</td>
+</tr>
+</tbody>
+</table>
+<p>The old method below is deprecated as of v3:</p>
+<div class="highlight"><pre><span></span><code><span class="n">matches</span> <span class="o">=</span> <span class="n">fetch_matches</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="s2">"20230101"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Deprecated, please use the fetch_matches_by_date() function instead
+</code></pre></div>
+<p>Then using that match id you can feed it into the match details
+function:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.match</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">match_details</span> <span class="o">=</span> <span class="n">fetch_match_details</span><span class="p">(</span><span class="n">match_id</span><span class="o">=</span><span class="s2">"35e0b16d"</span><span class="p">)</span>
+<span class="n">match_details</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching match details for match_id: 35e0b16d...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>match_id</th>
+<th>date</th>
+<th>season</th>
+<th>competition_id</th>
+<th>competition</th>
+<th>venue_id</th>
+<th>venue</th>
+<th>city_played</th>
+<th>home_team</th>
+<th>away_team</th>
+<th>...</th>
+<th>completed</th>
+<th>is_tournament</th>
+<th>played_on_grass</th>
+<th>attendance</th>
+<th>home_team_form</th>
+<th>away_team_form</th>
+<th>kickoff_time</th>
+<th>home_score</th>
+<th>away_score</th>
+<th>referee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>35e0b16d</td>
+<td>20251205</td>
+<td>2025</td>
+<td>ee0c6883</td>
+<td>European Rugby Champions Cup</td>
+<td>059580a0</td>
+<td>CorpAcq Stadium</td>
+<td>Salford</td>
+<td>Sale Sharks</td>
+<td>Glasgow Warriors</td>
+<td>...</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>None</td>
+<td>WLWLL</td>
+<td>WWWWL</td>
+<td>14:30</td>
+<td>21</td>
+<td>26</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>1 rows × 22 columns</p>
+<h3 id="team-stats">Team Stats</h3>
+<p>You can fetch all the teams within the rugbypy database from our
+registry with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.team</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">teams</span> <span class="o">=</span> <span class="n">fetch_all_teams</span><span class="p">()</span>
+<span class="n">teams</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all teams available...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>team_id</th>
+<th>team_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>5fa975a5</td>
+<td>Ospreys</td>
+</tr>
+<tr>
+<td>1</td>
+<td>79c81be4</td>
+<td>Cardiff Blues</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0e10c257</td>
+<td>Scarlets</td>
+</tr>
+<tr>
+<td>3</td>
+<td>973ef5cc</td>
+<td>Gwent Dragons</td>
+</tr>
+<tr>
+<td>4</td>
+<td>93542906</td>
+<td>Newcastle</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>284</td>
+<td>0c3eb5f5</td>
+<td>France Women 7s</td>
+</tr>
+<tr>
+<td>285</td>
+<td>91fc7224</td>
+<td>Brazil Women 7s</td>
+</tr>
+<tr>
+<td>286</td>
+<td>03817b3b</td>
+<td>Fiji Women 7s</td>
+</tr>
+<tr>
+<td>287</td>
+<td>3baba750</td>
+<td>Canada Women 7s</td>
+</tr>
+<tr>
+<td>288</td>
+<td>04349324</td>
+<td>New Zealand Women 7s</td>
+</tr>
+</tbody>
+</table>
+<p>289 rows × 2 columns</p>
+<p>IDs can change when the data is updated, so look them up in the
+registries rather than hardcoding them; the IDs in the outputs shown
+here are illustrative.</p>
+<p>You can fetch the team stats for a particular with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.team</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">team_id</span> <span class="o">=</span> <span class="n">teams</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">teams</span><span class="p">[</span><span class="s2">"team_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Newcastle"</span><span class="p">,</span> <span class="s2">"team_id"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">team_stats</span> <span class="o">=</span> <span class="n">fetch_team_stats</span><span class="p">(</span><span class="n">team_id</span><span class="o">=</span><span class="n">team_id</span><span class="p">)</span>
+<span class="n">team_stats</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all team stats for team_id: 93542906...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>team</th>
+<th>game_date</th>
+<th>team_id</th>
+<th>team_vs</th>
+<th>team_vs_id</th>
+<th>match_id</th>
+<th>players</th>
+<th>22m_entries</th>
+<th>22m_conversion</th>
+<th>line_breaks</th>
+<th>...</th>
+<th>scrums_won</th>
+<th>tackles</th>
+<th>territory</th>
+<th>total_free_kicks_conceded</th>
+<th>total_lineouts</th>
+<th>tries</th>
+<th>turnover_knock_on</th>
+<th>turnovers_conceded</th>
+<th>yellow_cards</th>
+<th>metres_carried</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Newcastle</td>
+<td>20250103</td>
+<td>93542906</td>
+<td>Harlequins</td>
+<td>566d5199</td>
+<td>3e3e2af2</td>
+<td>[4e129a8c, 39c63750, 04f27e6a, 8a10bc21, 0c2d9...</td>
+<td>9.0</td>
+<td>4.22</td>
+<td>6.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Newcastle</td>
+<td>20250111</td>
+<td>93542906</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>f8d5672a</td>
+<td>[39c63750, f9e52f58, ece068ae, bfb19f72, d5a55...</td>
+<td>10.0</td>
+<td>3.50</td>
+<td>8.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Newcastle</td>
+<td>20250117</td>
+<td>93542906</td>
+<td>Montpellier</td>
+<td>b6f40da2</td>
+<td>57acf63c</td>
+<td>[39c63750, 04f27e6a, f9e52f58, 0c2d9ef3, ece06...</td>
+<td>12.0</td>
+<td>2.17</td>
+<td>9.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Newcastle</td>
+<td>20250126</td>
+<td>93542906</td>
+<td>Bristol</td>
+<td>47d5fe17</td>
+<td>10cecec6</td>
+<td>[4e129a8c, 39c63750, 04f27e6a, 8a10bc21, 0c2d9...</td>
+<td>7.0</td>
+<td>5.00</td>
+<td>2.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Newcastle</td>
+<td>20250321</td>
+<td>93542906</td>
+<td>Sale</td>
+<td>d7d74d92</td>
+<td>1eed410b</td>
+<td>[4e129a8c, 04f27e6a, b7a90ca8, 8a10bc21, 0c2d9...</td>
+<td>8.0</td>
+<td>1.88</td>
+<td>3.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Newcastle</td>
+<td>20241129</td>
+<td>93542906</td>
+<td>Saracens</td>
+<td>0026b492</td>
+<td>355072a4</td>
+<td>[1ec5b586, a850f667, 0c2d9ef3, 40ef3013, 20006...</td>
+<td>9.0</td>
+<td>1.89</td>
+<td>4.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Newcastle</td>
+<td>20241208</td>
+<td>93542906</td>
+<td>Pau</td>
+<td>73e02b8e</td>
+<td>04558689</td>
+<td>[1ec5b586, 548a8c29, a850f667, 0c2d9ef3, 20006...</td>
+<td>12.0</td>
+<td>2.67</td>
+<td>7.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Newcastle</td>
+<td>20241215</td>
+<td>93542906</td>
+<td>Gwent Dragons</td>
+<td>973ef5cc</td>
+<td>9f498135</td>
+<td>[1ec5b586, 548a8c29, a850f667, 0c2d9ef3, 20006...</td>
+<td>12.0</td>
+<td>1.83</td>
+<td>6.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Newcastle</td>
+<td>20241221</td>
+<td>93542906</td>
+<td>Bath</td>
+<td>aa4f64f5</td>
+<td>e251bdbf</td>
+<td>[1ec5b586, 548a8c29, a850f667, 0c2d9ef3, 40ef3...</td>
+<td>12.0</td>
+<td>3.33</td>
+<td>6.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Newcastle</td>
+<td>20241228</td>
+<td>93542906</td>
+<td>Northampton</td>
+<td>895ae027</td>
+<td>c8490107</td>
+<td>[1ec5b586, a850f667, 0c2d9ef3, 40ef3013, 20006...</td>
+<td>12.0</td>
+<td>5.08</td>
+<td>12.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+<p>92 rows × 59 columns</p>
+<p>You can then fetch the team stats for a particular team on a particular
+date with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.team</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">team_stats</span> <span class="o">=</span> <span class="n">fetch_team_stats</span><span class="p">(</span><span class="n">team_id</span><span class="o">=</span><span class="n">team_id</span><span class="p">,</span> <span class="n">date</span><span class="o">=</span><span class="s2">"20251213"</span><span class="p">)</span>
+<span class="n">team_stats</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching team stats for team_id: 93542906 on date: 20251213...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>team</th>
+<th>game_date</th>
+<th>team_id</th>
+<th>team_vs</th>
+<th>team_vs_id</th>
+<th>match_id</th>
+<th>players</th>
+<th>22m_entries</th>
+<th>22m_conversion</th>
+<th>line_breaks</th>
+<th>...</th>
+<th>scrums_won</th>
+<th>tackles</th>
+<th>territory</th>
+<th>total_free_kicks_conceded</th>
+<th>total_lineouts</th>
+<th>tries</th>
+<th>turnover_knock_on</th>
+<th>turnovers_conceded</th>
+<th>yellow_cards</th>
+<th>metres_carried</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18</td>
+<td>Newcastle</td>
+<td>20251213</td>
+<td>93542906</td>
+<td>Lions</td>
+<td>bb49fc47</td>
+<td>87ab265a</td>
+<td>[dbd1161c, 4e129a8c, 8a10bc21, 3b0a4aa4, 0c2d9...</td>
+<td>9.0</td>
+<td>1.11</td>
+<td>4.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+<p>1 rows × 59 columns</p>
+<h3 id="player-stats">Player Stats</h3>
+<p>We have the ability to fetch player stats for all the games they have
+been involved in. We firstly identify the <code>player_id</code> of a player by
+searching our player registry.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.player</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">players</span> <span class="o">=</span> <span class="n">fetch_all_players</span><span class="p">()</span>
+<span class="n">players</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>player_id</th>
+<th>player_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>9f0d99ce</td>
+<td>Morgan Morris</td>
+</tr>
+<tr>
+<td>1</td>
+<td>e31a204b</td>
+<td>James Ratti</td>
+</tr>
+<tr>
+<td>2</td>
+<td>b1d2895a</td>
+<td>Max Nagy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25bfea05</td>
+<td>Daniel Kasende</td>
+</tr>
+<tr>
+<td>4</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>8439</td>
+<td>b4a9513f</td>
+<td>Paul Mullen</td>
+</tr>
+<tr>
+<td>8440</td>
+<td>edf9d7e1</td>
+<td>Tom Baraer</td>
+</tr>
+<tr>
+<td>8441</td>
+<td>da8da81b</td>
+<td>Nathan Van de Ven</td>
+</tr>
+<tr>
+<td>8442</td>
+<td>d5c9a047</td>
+<td>Nicolas Gali</td>
+</tr>
+<tr>
+<td>8443</td>
+<td>3834ffae</td>
+<td>Nicholas Muli</td>
+</tr>
+</tbody>
+</table>
+<p>8444 rows × 2 columns</p>
+<p>Or we can search for a certain player through our similarity tool:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.player</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">individual_player</span> <span class="o">=</span> <span class="n">fetch_player_id</span><span class="p">(</span><span class="s2">"jac morgan"</span><span class="p">)</span>
+<span class="n">individual_player</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>player_id</th>
+<th>player_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+</tr>
+<tr>
+<td>3518</td>
+<td>2c8b48a5</td>
+<td>Francesco Braga</td>
+</tr>
+<tr>
+<td>5860</td>
+<td>e387e07f</td>
+<td>Franco Lamanna</td>
+</tr>
+</tbody>
+</table>
+<p>To look up several players, pass in the <code>players</code> you have already fetched so
+that they are not downloaded again for every name:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.player</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jac Morgan"</span><span class="p">,</span> <span class="s2">"Antoine Dupont"</span><span class="p">]</span>
+<span class="n">found</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">fetch_player_id</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">players</span><span class="o">=</span><span class="n">players</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
+</code></pre></div>
+<p>Once we have their <code>player_id</code> we can fetch their player stats using
+<a href="https://seanyboi.github.io/rugbypy/player.html#rugbypy.player.fetch_player_stats"><code>fetch_player_stats</code></a>.
+In this example we fetch Jac Morgan player stats:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.player</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">player_id</span> <span class="o">=</span> <span class="n">players</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">players</span><span class="p">[</span><span class="s2">"player_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Jac Morgan"</span><span class="p">,</span> <span class="s2">"player_id"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">player_stats</span> <span class="o">=</span> <span class="n">fetch_player_stats</span><span class="p">(</span><span class="n">player_id</span><span class="o">=</span><span class="n">player_id</span><span class="p">)</span>
+<span class="n">player_stats</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all player stats for player_id: 24717f78...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>player_id</th>
+<th>name</th>
+<th>team</th>
+<th>team_id</th>
+<th>position</th>
+<th>carries</th>
+<th>line_breaks</th>
+<th>tackles_completed</th>
+<th>turnovers_lost</th>
+<th>turnovers_won</th>
+<th>...</th>
+<th>offload</th>
+<th>penalty_goals</th>
+<th>points</th>
+<th>rucks_won</th>
+<th>runs</th>
+<th>tackles</th>
+<th>total_free_kicks_conceded</th>
+<th>total_lineouts</th>
+<th>turnover_knock_on</th>
+<th>turnovers_conceded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>blindside_flanker</td>
+<td>9.0</td>
+<td>0.0</td>
+<td>19.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>1</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>blindside_flanker</td>
+<td>11.0</td>
+<td>0.0</td>
+<td>12.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>2</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>openside_flanker</td>
+<td>10.0</td>
+<td>0.0</td>
+<td>30.0</td>
+<td>0.0</td>
+<td>2.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Wales</td>
+<td>b6319444</td>
+<td>flanker</td>
+<td>15.0</td>
+<td>1.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>12.0</td>
+<td>15.0</td>
+<td>21.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>2.0</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Wales</td>
+<td>b6319444</td>
+<td>flanker</td>
+<td>8.0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>7.0</td>
+<td>8.0</td>
+<td>13.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>67</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Wales</td>
+<td>b6319444</td>
+<td>openside_flanker</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>27.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>68</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Wales</td>
+<td>b6319444</td>
+<td>openside_flanker</td>
+<td>11.0</td>
+<td>0.0</td>
+<td>28.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>69</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>number_eight</td>
+<td>13.0</td>
+<td>1.0</td>
+<td>12.0</td>
+<td>0.0</td>
+<td>3.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>70</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>openside_flanker</td>
+<td>9.0</td>
+<td>0.0</td>
+<td>11.0</td>
+<td>0.0</td>
+<td>2.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>71</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>blindside_flanker</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>12.0</td>
+<td>0.0</td>
+<td>4.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+<p>72 rows × 54 columns</p>
+<p>We can also fetch the player stats on a particular date using
+<a href="https://seanyboi.github.io/rugbypy/player.html#rugbypy.player.fetch_player_stats"><code>fetch_player_stats</code></a>.
+In this example we fetch Jac Morgans player stats on 2025-01-01:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.player</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">player_stats</span> <span class="o">=</span> <span class="n">fetch_player_stats</span><span class="p">(</span><span class="n">player_id</span><span class="o">=</span><span class="n">player_id</span><span class="p">,</span> <span class="n">date</span><span class="o">=</span><span class="s2">"20250101"</span><span class="p">)</span>
+<span class="n">player_stats</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching player stats for player_id: 24717f78 on date: 20250101...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>player_id</th>
+<th>name</th>
+<th>team</th>
+<th>team_id</th>
+<th>position</th>
+<th>carries</th>
+<th>line_breaks</th>
+<th>tackles_completed</th>
+<th>turnovers_lost</th>
+<th>turnovers_won</th>
+<th>...</th>
+<th>offload</th>
+<th>penalty_goals</th>
+<th>points</th>
+<th>rucks_won</th>
+<th>runs</th>
+<th>tackles</th>
+<th>total_free_kicks_conceded</th>
+<th>total_lineouts</th>
+<th>turnover_knock_on</th>
+<th>turnovers_conceded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>24717f78</td>
+<td>Jac Morgan</td>
+<td>Ospreys</td>
+<td>5fa975a5</td>
+<td>blindside_flanker</td>
+<td>9.0</td>
+<td>0.0</td>
+<td>19.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+<p>1 rows × 54 columns</p>
+<h3 id="competition-data">Competition data</h3>
+<p>You can fetch all competition ids to from our competition registry with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.competition</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">competitions</span> <span class="o">=</span> <span class="n">fetch_all_competitions</span><span class="p">()</span>
+<span class="n">competitions</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all competition...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>competition_id</th>
+<th>competition_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>50e6935b</td>
+<td>World Rugby U20 Championship</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0fad1a69</td>
+<td>Premiership Womens Rugby</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2f0de05a</td>
+<td>French Top 14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>d7c59c8c</td>
+<td>Japan Rugby League One</td>
+</tr>
+<tr>
+<td>4</td>
+<td>822142db</td>
+<td>Pro D2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>83d92007</td>
+<td>European Rugby Challenge Cup</td>
+</tr>
+<tr>
+<td>6</td>
+<td>467a422f</td>
+<td>Womens Six Nations</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0bc7d681</td>
+<td>British and Irish Lions Tour</td>
+</tr>
+<tr>
+<td>8</td>
+<td>c2f89f12</td>
+<td>Currie Cup</td>
+</tr>
+<tr>
+<td>9</td>
+<td>679f8455</td>
+<td>Bunnings Npc</td>
+</tr>
+<tr>
+<td>10</td>
+<td>b5e3c6bd</td>
+<td>Women's Rugby World Cup</td>
+</tr>
+<tr>
+<td>11</td>
+<td>bc5d9ec5</td>
+<td>Pacific Nations Cup</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ee0c6883</td>
+<td>European Rugby Champions Cup</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2c3df351</td>
+<td>Gallagher Prem</td>
+</tr>
+<tr>
+<td>14</td>
+<td>23df32a1</td>
+<td>International Test Match</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0ab9177f</td>
+<td>Major League Rugby</td>
+</tr>
+<tr>
+<td>16</td>
+<td>622e1591</td>
+<td>URBA Top 12</td>
+</tr>
+<tr>
+<td>17</td>
+<td>814f16bc</td>
+<td>Mitre 10 Cup</td>
+</tr>
+<tr>
+<td>18</td>
+<td>877aa127</td>
+<td>Super Rugby</td>
+</tr>
+<tr>
+<td>19</td>
+<td>30e7e1ca</td>
+<td>Womens Internationals</td>
+</tr>
+<tr>
+<td>20</td>
+<td>df0639c9</td>
+<td>U20 Six Nations</td>
+</tr>
+<tr>
+<td>21</td>
+<td>a97ec065</td>
+<td>Olympic Men's 7s</td>
+</tr>
+<tr>
+<td>22</td>
+<td>0f8b619e</td>
+<td>Olympic Women's Rugby Sevens</td>
+</tr>
+</tbody>
+</table>
+<h3 id="venue-data">Venue data</h3>
+<p>You can fetch all venue ids to from our venue registry with:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rugbypy.venue</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">competitions</span> <span class="o">=</span> <span class="n">fetch_all_venues</span><span class="p">()</span>
+<span class="n">competitions</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fetching all venues...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>venue_id</th>
+<th>venue_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>fb155133</td>
+<td>Cardiff Arms Park</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1f19e651</td>
+<td>Parc y Scarlets</td>
+</tr>
+<tr>
+<td>2</td>
+<td>74f2b7f9</td>
+<td>Kingston Park</td>
+</tr>
+<tr>
+<td>3</td>
+<td>477771ab</td>
+<td>Kingsholm</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3933483f</td>
+<td>Mattioli Woods Welford Road Stadium</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>345</td>
+<td>8c0b3ee4</td>
+<td>Estadio Jorge Luis Hirschi</td>
+</tr>
+<tr>
+<td>346</td>
+<td>8a535068</td>
+<td>Estadio Brigadier General Estanislao López</td>
+</tr>
+<tr>
+<td>347</td>
+<td>b9f8a9dd</td>
+<td>Massey university</td>
+</tr>
+<tr>
+<td>348</td>
+<td>cc60410c</td>
+<td>Bluenergy Stadium</td>
+</tr>
+<tr>
+<td>349</td>
+<td>8c764117</td>
+<td>Chambéry Savoie Stadium</td>
+</tr>
+</tbody>
+</table>
+<p>350 rows × 2 columns</p>
+<h2 id="fetching-a-lot-of-data">Fetching a lot of data</h2>
+<p>You do not need a GitHub account or token: the data is public. Each fetch
+downloads one small file, which suits a few hundred players or matches.</p>
+<p>GitHub limits how fast anyone can download. If you reach that limit <code>rugbypy</code>
+tells you. GitHub does not publish the limit or how long it lasts, so wait a
+while before trying again.</p>
+<p>To work with everything, such as every stat for every player, download the
+data once with <a href="https://git-scm.com/">git</a> instead of fetching thousands of files:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/seanyboi/rugbydata.git
+</code></pre></div>
+<p>Then read the files straight from disk:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"rugbydata/data/v3/player"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.parquet"</span><span class="p">)</span>
+<span class="n">all_player_stats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">stem</span> <span class="o">!=</span> <span class="s2">"player_registry"</span><span class="p">],</span>
+    <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Run <code>git pull</code> inside the <code>rugbydata</code> folder to get the latest data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":[],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>
