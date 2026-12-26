@@ -1,6 +1,6 @@
 """Fetch all competitions available."""
 
-import pandas as pd
+from rugbypy import _data
 
 __all__ = ["fetch_all_competitions"]
 
@@ -15,10 +15,9 @@ def fetch_all_competitions():
 
     try:
         print("Fetching all competition...")
-        date_url = "https://raw.githubusercontent.com/seanyboi/rugbydata/main/data/v3/competition/competition_registry.parquet"
-        competitions = pd.read_parquet(date_url, engine="pyarrow")
-        return competitions
-    except Exception as _:
-        print(
-            "No match information either because no competition took place or rugbypy does not have access to the competition data. Please raise an issue if neither."
+        return _data.read("competition/competition_registry")
+    except Exception as e:
+        _data.explain(
+            e,
+            "No match information either because no competition took place or rugbypy does not have access to the competition data. Please raise an issue if neither.",
         )

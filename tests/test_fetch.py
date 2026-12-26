@@ -1,5 +1,7 @@
 """Public fetchers: right file, right rows, and None (not an exception) on a miss."""
 
+from urllib.error import HTTPError, URLError
+
 import pandas as pd
 import pytest
 
@@ -63,3 +65,59 @@ def test_player_id_search_finds_close_names_only(remote):
     )
     assert fetch_player_id("jac morgan")["player_id"].to_list() == ["1"]
     assert fetch_player_id("qqqq") is None
+
+
+@pytest.mark.parametrize("fetcher, args, path", FETCHERS, ids=IDS)
+def test_reads_from_the_raw_host_without_redirects(monkeypatch, fetcher, args, path):
+    urls = []
+
+    def read_parquet(url, **kwargs):
+        urls.append(url)
+        return pd.DataFrame({"date": ["20250101"]})
+
+    monkeypatch.setattr(pd, "read_parquet", read_parquet)
+    fetcher(*args)
+
+    base = "https://raw.githubusercontent.com/seanyboi/rugbydata/main/data/v3"
+    assert urls == [f"{base}/{path}.parquet"]
+
+
+@pytest.mark.parametrize(
+    "error, expected",
+    [
+        (HTTPError("url", 429, "Too Many Requests", None, None), "rate limiting"),
+        (URLError("no route to host"), "no route to host"),
+    ],
+    ids=["rate-limited", "offline"],
+)
+@pytest.mark.parametrize("fetcher, args, path", FETCHERS, ids=IDS)
+def test_network_failures_are_not_reported_as_missing_data(
+    monkeypatch, capsys, fetcher, args, path, error, expected
+):
+    def read_parquet(url, **kwargs):
+        raise error
+
+    monkeypatch.setattr(pd, "read_parquet", read_parquet)
+
+    assert fetcher(*args) is None
+    out = capsys.readouterr().out
+    assert expected in out
+    assert "raise" not in out
+
+
+def test_missing_team_message_names_the_team(remote, capsys):
+    assert fetch_team_stats("t9") is None
+    assert "No team stats for t9" in capsys.readouterr().out
+
+
+def test_player_id_search_returns_none_when_the_registry_is_unavailable(remote):
+    assert fetch_player_id("jac morgan") is None
+
+
+def test_player_id_search_can_reuse_a_fetched_registry(remote):
+    players = pd.DataFrame(
+        {"player_id": ["1", "2"], "player_name": ["Jac Morgan", "Bob Fizz"]}
+    )
+    found = fetch_player_id("jac morgan", players=players)
+    assert found["player_id"].to_list() == ["1"]
+    assert remote.requested == []
