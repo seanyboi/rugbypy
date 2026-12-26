@@ -120,7 +120,9 @@ You can fetch all the teams within the rugbypy database from our
 registry with:
 
 ``` python
-fetch_all_teams()
+from rugbypy.team import *
+teams = fetch_all_teams()
+teams
 ```
 
     Fetching all teams available...
@@ -144,11 +146,16 @@ fetch_all_teams()
 <p>289 rows × 2 columns</p>
 </div>
 
+IDs can change when the data is updated, so look them up in the
+registries rather than hardcoding them; the IDs in the outputs shown
+here are illustrative.
+
 You can fetch the team stats for a particular with:
 
 ``` python
 from rugbypy.team import *
-team_stats = fetch_team_stats(team_id="93542906")
+team_id = teams.loc[teams["team_name"] == "Newcastle", "team_id"].iloc[0]
+team_stats = fetch_team_stats(team_id=team_id)
 team_stats
 ```
 
@@ -178,7 +185,7 @@ date with:
 
 ``` python
 from rugbypy.team import *
-team_stats = fetch_team_stats(team_id="93542906", date="20251213")
+team_stats = fetch_team_stats(team_id=team_id, date="20251213")
 team_stats
 ```
 
@@ -248,7 +255,8 @@ In this example we fetch Jac Morgan player stats:
 
 ``` python
 from rugbypy.player import *
-player_stats = fetch_player_stats(player_id="24717f78")
+player_id = players.loc[players["player_name"] == "Jac Morgan", "player_id"].iloc[0]
+player_stats = fetch_player_stats(player_id=player_id)
 player_stats
 ```
 
@@ -279,7 +287,7 @@ In this example we fetch Jac Morgans player stats on 2025-01-01:
 
 ``` python
 from rugbypy.player import *
-player_stats = fetch_player_stats(player_id="24717f78", date="20250101")
+player_stats = fetch_player_stats(player_id=player_id, date="20250101")
 player_stats
 ```
 
