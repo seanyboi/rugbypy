@@ -1,0 +1,151 @@
+name: Factory attempt
+
+# One try at the plan: build it, prove it, review it. Called by factory.yml, at most twice.
+
+on:
+  workflow_call:
+    inputs:
+      attempt:
+        type: number
+        required: true
+      base:
+        type: string
+        required: true
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: false
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: false
+    outputs:
+      passed:
+        # The reviewer only runs once the gate has passed, so its approval implies both.
+        value: ${{ jobs.review.outputs.verdict == 'approve' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet -e ".[dev]"
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      # Lets Claude Code run its shell commands in a sandbox that cannot see its credentials.
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/artifacts
+      - name: Collect the context
+        env:
+          ATTEMPT: ${{ inputs.attempt }}
+        run: |
+          cd "$RUNNER_TEMP/artifacts"
+          {
+            cat task/task.md
+            printf '\n# Plan\n%s\n' "$(jq -r .plan plan/plan.json)"
+            if (( ATTEMPT > 1 )); then
+              printf '\n# Problems with the previous attempt\n'
+              bash "$GITHUB_WORKSPACE/.github/factory/feedback.sh" "$((ATTEMPT - 1))" .
+            fi
+          } > "$RUNNER_TEMP/context.md"
+          if (( ATTEMPT > 1 )); then
+            git -C "$GITHUB_WORKSPACE" apply --index "$PWD/attempt-$((ATTEMPT - 1))-build/change.patch"
+          fi
+      - run: .github/factory/run-agent.sh build "$RUNNER_TEMP/build" < "$RUNNER_TEMP/context.md"
+        env:
+          BASE: ${{ inputs.base }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FACTORY_MODEL: ${{ vars.FACTORY_MODEL }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: attempt-${{ inputs.attempt }}-build
+          path: ${{ runner.temp }}/build
+
+  # Repeats the gate on a clean machine with no secrets. The builder's word is not evidence.
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      result: ${{ steps.gate.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet -e ".[dev]"
+      - uses: actions/download-artifact@v8
+        with:
+          name: attempt-${{ inputs.attempt }}-build
+          path: ${{ runner.temp }}/build
+      - id: gate
+        continue-on-error: true
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          {
+            git apply --index "$RUNNER_TEMP/build/change.patch"
+            .github/factory/policy.sh "$BASE"
+            ./scripts/check.sh
+          } 2>&1 | tee "$RUNNER_TEMP/verify.log"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: attempt-${{ inputs.attempt }}-verify
+          path: ${{ runner.temp }}/verify.log
+
+  review:
+    needs: verify
+    if: needs.verify.outputs.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      verdict: ${{ steps.verdict.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/artifacts
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - name: Collect the context
+        env:
+          PATCH: ${{ runner.temp }}/artifacts/attempt-${{ inputs.attempt }}-build/change.patch
+        run: |
+          git apply --index "$PATCH"
+          {
+            cat "$RUNNER_TEMP/artifacts/task/task.md"
+            printf '\n# Plan\n%s\n' "$(jq -r .plan "$RUNNER_TEMP/artifacts/plan/plan.json")"
+            printf '\n# Diff\n'
+            cat "$PATCH"
+          } > "$RUNNER_TEMP/context.md"
+      - run: .github/factory/run-agent.sh review "$RUNNER_TEMP/review" < "$RUNNER_TEMP/context.md"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FACTORY_MODEL: ${{ vars.FACTORY_MODEL }}
+      - id: verdict
+        run: echo "verdict=$(jq -r .verdict "$RUNNER_TEMP/review/review.json")" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: attempt-${{ inputs.attempt }}-review
+          path: ${{ runner.temp }}/review

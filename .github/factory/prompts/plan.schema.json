@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "decision": { "type": "string", "enum": ["build", "needs_human"] },
+    "title": { "type": "string" },
+    "plan": { "type": "string" }
+  },
+  "required": ["decision", "title", "plan"],
+  "additionalProperties": false
+}

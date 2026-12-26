@@ -1,0 +1,42 @@
+name: Smoke
+
+# CI is offline, so it cannot notice when the live data breaks. This can. When the weekly run
+# fails it opens one issue; add the `factory` label to that issue if the fix belongs in this repo.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet .
+      - shell: bash
+        run: python scripts/smoke.py ${{ github.event_name != 'push' && '--freshness' || '' }} 2>&1 | tee smoke.log
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Smoke check failing against live data"
+          open=$(gh issue list --state open --limit 200 --json number,title,author \
+            --jq "[.[] | select(.title == \"$title\" and .author.is_bot)][0].number // empty")
+          if [[ -n "$open" ]]; then
+            echo "Already tracked in #$open"
+          else
+            printf '[Failing run](%s)\n\n~~~text\n%s\n~~~\n' "$RUN_URL" "$(tail -c 4000 smoke.log)" |
+              gh issue create --title "$title" --label bug --body-file -
+          fi

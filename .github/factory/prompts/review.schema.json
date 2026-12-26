@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": { "type": "string", "enum": ["approve", "request_changes"] },
+    "checked": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": { "type": "string", "enum": ["blocking", "minor"] },
+          "location": { "type": "string", "description": "path:line" },
+          "problem": { "type": "string" }
+        },
+        "required": ["severity", "location", "problem"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["verdict", "checked", "findings"],
+  "additionalProperties": false
+}

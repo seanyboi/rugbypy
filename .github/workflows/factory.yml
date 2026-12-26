@@ -1,0 +1,192 @@
+name: Factory
+
+# Issue in, reviewed pull request out. How it works: .github/factory/README.md
+#
+#   intake -> plan -> attempt 1 -> (attempt 2) -> deliver -> a person merges
+#
+# Jobs that run a model hold no GitHub write access. Jobs that can write run no model.
+
+on:
+  issues:
+    types: [opened, labeled]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+# One run per issue at a time. Events that will not start a run get a group of their own.
+concurrency:
+  group: >-
+    factory-${{ (github.event_name == 'issues'
+      || (startsWith(github.event.comment.body, '/factory')
+          && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)))
+      && github.event.issue.number || github.run_id }}
+
+jobs:
+  # Starts when a maintainer opens an issue, adds the `factory` label to anyone's issue, or
+  # comments `/factory ...` on an issue or a factory PR. Set the FACTORY_ENABLED variable to
+  # `false` to stop everything.
+  intake:
+    if: >-
+      vars.FACTORY_ENABLED != 'false' && (
+        (github.event.action == 'labeled' && github.event.label.name == 'factory')
+        || (github.event.action == 'opened'
+            && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+            && !contains(github.event.issue.labels.*.name, 'factory')
+            && !contains(github.event.issue.labels.*.name, 'factory:hold'))
+        || (github.event_name == 'issue_comment'
+            && startsWith(github.event.comment.body, '/factory')
+            && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    outputs:
+      issue: ${{ steps.intake.outputs.issue }}
+      thread: ${{ steps.intake.outputs.thread }}
+      branch: ${{ steps.intake.outputs.branch }}
+      pr: ${{ steps.intake.outputs.pr }}
+      base: ${{ steps.intake.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: intake
+        run: .github/factory/intake.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_CREDENTIALS: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: task
+          path: task/
+
+  plan:
+    needs: intake
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      decision: ${{ steps.decision.outputs.decision }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.intake.outputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: task
+          path: ${{ runner.temp }}/task
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - run: .github/factory/run-agent.sh plan "$RUNNER_TEMP/plan" < "$RUNNER_TEMP/task/task.md"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FACTORY_MODEL: ${{ vars.FACTORY_MODEL }}
+      - id: decision
+        run: echo "decision=$(jq -r .decision "$RUNNER_TEMP/plan/plan.json")" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan
+
+  post-plan:
+    needs: [intake, plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan
+          path: plan
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DECISION: ${{ needs.plan.outputs.decision }}
+          ISSUE: ${{ needs.intake.outputs.issue }}
+          THREAD: ${{ needs.intake.outputs.thread }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            if [[ $DECISION == build ]]; then
+              printf '## Plan\n\n%s\n\n' "$(jq -r .plan plan/plan.json)"
+              echo "Building now: [run]($RUN_URL). Cancel the run if this is wrong, then comment \`/factory\` with a correction."
+            else
+              printf '## Needs you\n\n%s\n\n' "$(jq -r .plan plan/plan.json)"
+              echo "Comment \`/factory\` with your answer to continue."
+            fi
+          } > comment.md
+          gh issue comment "$THREAD" --body-file comment.md
+          if [[ $DECISION != build ]]; then
+            gh issue edit "$ISSUE" --add-label factory:needs-human
+          fi
+
+  # The retry cap is the shape of this file: there is no third attempt to run.
+  attempt-1:
+    needs: [intake, plan]
+    if: needs.plan.outputs.decision == 'build'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/factory-attempt.yml
+    with:
+      attempt: 1
+      base: ${{ needs.intake.outputs.base }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  attempt-2:
+    needs: [intake, attempt-1]
+    if: needs.attempt-1.outputs.passed != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/factory-attempt.yml
+    with:
+      attempt: 2
+      base: ${{ needs.intake.outputs.base }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  # Runs even when an earlier station crashed, so that no run ends without saying so.
+  deliver:
+    needs: [intake, plan, attempt-1, attempt-2]
+    if: >-
+      !cancelled() && needs.intake.result == 'success'
+      && needs.plan.outputs.decision != 'needs_human'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ needs.intake.outputs.issue }}
+      THREAD: ${{ needs.intake.outputs.thread }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.intake.outputs.base }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+      - run: .github/factory/deliver.sh
+        env:
+          BRANCH: ${{ needs.intake.outputs.branch }}
+          BASE: ${{ needs.intake.outputs.base }}
+          PR: ${{ needs.intake.outputs.pr }}
+          PASSED: ${{ needs.attempt-1.outputs.passed == 'true' || needs.attempt-2.outputs.passed == 'true' }}
+      - if: failure()
+        run: |
+          gh issue comment "$THREAD" --body "The factory stopped without delivering. [See the run]($RUN_URL), then comment \`/factory\` to try again."
+          gh issue edit "$ISSUE" --add-label factory:needs-human
